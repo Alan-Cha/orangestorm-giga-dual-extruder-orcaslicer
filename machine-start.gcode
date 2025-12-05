@@ -6,6 +6,9 @@
 ;; Zones:
 ;;  3 2  (top half)
 ;;  0 1  (bottom half)
+;;
+;; Version: 1.0.0
+;; Author: Alan Cha
 ;;==========================================================
 
 ;[printer_model]
@@ -55,7 +58,7 @@ G1 Z10 F300              ; Lift safely
 ;; Move to priming position
 ;; -----------------------------------------
 
-G1 X{print_bed_max[0] * 0.5} Y10 F6000
+G1 X{print_bed_max[0] * 0.5 - 50} Y0.5 F6000
 
 ;; -----------------------------------------
 ;; Heat nozzle to first layer temperature
@@ -69,9 +72,9 @@ M109 S[nozzle_temperature_initial_layer]
 
 G92 E0
 G1 Z0.4 F300
-G1 X{(print_bed_max[0] * 0.5) + 50} E30 F400
+G1 X{print_bed_max[0] * 0.5 + 50} E30 F400   ; Draw purge line across the tab
 G1 Z0.6 F120
-G1 X{(print_bed_max[0] * 0.5) + 47} F3000
+G1 X{print_bed_max[0] * 0.5 + 47} F3000
 G92 E0
 
 ;; -----------------------------------------
